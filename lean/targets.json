@@ -24,6 +24,30 @@
           "value": "该命题询问调和数的既约分母是否无穷多次达到各项分母的最小公倍数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded by the membership condition. At one the numerator and denominator are both one. At six the reduced denominator is twenty and the initial lcm is sixty.",
+        "correspondence": {
+          "conclusion": "The set of positive indices at which the numerator and common denominator have gcd one is infinite.",
+          "correspondence": "At each positive index the reduced denominator is the common denominator divided by that gcd. Equality with the full lcm and coprimality therefore give the same set of positive indices.",
+          "definitions": "The closed interval from one through n gives both the lcm of the summand denominators and the exact quotients used to compute the numerator.",
+          "hypotheses": "The index n is a positive integer. Every summand denominator divides the prescribed lcm by construction.",
+          "reviewer": "site-review-mST9qtPjo5Gd9-552JVYA00qzkCKU_oQHIaQLVL0a0Y",
+          "scope": "The reviewed statement is E291 part one. The original sentence also contains a separate question about a gcd greater than one. Shiu's counting bounds address a stronger claim.",
+          "source_statement": "In Section 4, Unit Fractions, printed page 34 (PDF page 30), Erdős and Graham ask whether their numerator and the common denominator have gcd one infinitely often. This is the first infinitude clause of the sentence beginning “If we set”."
+        },
+        "dependencies": "The target imports Mathlib and defines its lcm and numerator within the proposition. The declaration comparison uses the fixed Formal Conjectures file at commit 9bc65daced6ad17f08f3fada894af359ce75c38b. The decoded English and Chinese statements and assumptions match the frozen manuscript and all twenty-four inline formula occurrences rendered in KaTeX 0.19.1.",
+        "domains": "The index, the lcm and the scaled numerator are natural numbers in Lean. The harmonic sum and its reduced fraction have their usual rational interpretation.",
+        "evidence": {
+          "audit_sha256": "1f5283faae119c1057d6df41325442f1f82694d94857356235031be9ab5b142f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ea1ed611e7bf3797012b5a9277e0567ed9c46435456b3f2039f77331723c7c2"
+        },
+        "nonvacuity": "The member at index one and the excluded positive index six illustrate that the predicate is attainable and imposes a genuine condition.",
+        "preparer": "site-publication-0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
+        "reviewer": "site-review-mST9qtPjo5Gd9-552JVYA00qzkCKU_oQHIaQLVL0a0Y",
+        "source_sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34",
+        "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
         "sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
     }
   }
