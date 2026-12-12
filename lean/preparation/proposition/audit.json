@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is excluded. The first admissible index is one.",
+      "clause": "positive-index",
+      "conclusion": "The infinitude claim counts only indices in the source domain.",
+      "definitions": "The Lean type ℕ together with the lower bound gives precisely the integers starting at one.",
+      "dependencies": "The domain check uses the order on natural numbers.",
+      "hypotheses": "The lower bound appears as a membership condition on the same index as the gcd test.",
+      "nonvacuity": "One is admissible and passes the gcd test.",
+      "quantifiers": "The candidate index ranges over all positive integers.",
+      "scope_and_credit": "The harmonic sum on page 34 of the original monograph starts at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, the interval is the singleton containing one and its lcm is one.",
+      "clause": "interval-lcm",
+      "conclusion": "The Lean value L n is the least positive common multiple of these denominators.",
+      "definitions": "The finite interval contains every natural number from one through n. The lcm aggregates those numbers themselves.",
+      "dependencies": "The definition uses the finite natural interval and the natural lcm fold.",
+      "hypotheses": "The interval contains one and contains only positive integers.",
+      "nonvacuity": "The product of the interval entries is a positive common multiple.",
+      "quantifiers": "Each positive index has its own common denominator.",
+      "scope_and_credit": "The denominator in the original sentence is explicitly the least common multiple of the full initial interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the only quotient is one. At n equal to three the quotients are six, three and two.",
+      "clause": "common-denominator-numerator",
+      "conclusion": "The sum of the quotients is the numerator over the prescribed common denominator.",
+      "definitions": "Multiplying the harmonic sum by L n makes each summand equal to L n divided by its index. This determines the numerator uniquely.",
+      "dependencies": "The numerator formula uses the same finite interval and the divisibility supplied by its lcm.",
+      "hypotheses": "Every divisor is positive and divides L n, so Lean's natural division is exact.",
+      "nonvacuity": "For every admissible n the term with index one equals the positive integer L n.",
+      "quantifiers": "The numerator sums one quotient for every integer from one through n.",
+      "scope_and_credit": "Writing a_n for the numerator makes explicit its dependence on n in Erdős and Graham's equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to six, the common denominator is sixty and the numerator is one hundred forty-seven. Their gcd is three and the reduced denominator is twenty.",
+      "clause": "lowest-terms",
+      "conclusion": "The reduced denominator equals L n if and only if the gcd is one.",
+      "definitions": "Reducing a n over L n divides both by their positive gcd.",
+      "dependencies": "The equivalence uses exact cancellation in a fraction with a positive integer denominator.",
+      "hypotheses": "The common denominator is positive and the gcd divides it.",
+      "nonvacuity": "At n equal to three, the fraction eleven over six keeps the full denominator.",
+      "quantifiers": "The equivalence with denominator equality holds separately at each positive index.",
+      "scope_and_credit": "Van Doorn's July 2025 revision states the equivalent denominator equality question in Section 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the empty interval has lcm one and sum zero. The positivity guard removes this single possible extra member of the upstream set.",
+      "clause": "positive-infinitude",
+      "conclusion": "An infinite qualifying set gives the affirmative answer to the first clause of the source question.",
+      "definitions": "Membership combines positivity and gcd equality at the same index.",
+      "dependencies": "The fixed upstream statement erdos_291.parts.i has the same gcd predicate. Removing at most the singleton containing zero preserves infinitude in both directions.",
+      "hypotheses": "The set has the sole domain restriction that the index is positive.",
+      "nonvacuity": "The index one belongs to the set, and the index six lies outside it.",
+      "quantifiers": "The target requires infinitely many distinct qualifying natural numbers.",
+      "scope_and_credit": "Erdős and Graham ask separately about the gcd exceeding one. Shiu's bounds on the count are a stronger conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ea1ed611e7bf3797012b5a9277e0567ed9c46435456b3f2039f77331723c7c2",
+  "repository": "lean4human/L4H-20261212-203055-32F7-HarmonicFractionsStayInLowestTermsInfinitelyOften",
+  "reviewer_operation": "site-review-mST9qtPjo5Gd9-552JVYA00qzkCKU_oQHIaQLVL0a0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page 34, Erdős and Graham ask two questions in the sentence beginning “If we set”. Its first clause asks “infinitely often we have (a, L_n) = 1”. The frozen English and Chinese statements reproduce this question for the harmonic sums starting at one. For every positive n, multiplying the harmonic sum by the positive lcm determines the stated numerator. Dividing both terms of the fraction by their gcd gives the reduced denominator, so gcd one is equivalent to retaining the full lcm at each index. The fixed upstream declaration erdos_291.parts.i has the same definitions and predicate. Adding the explicit positivity guard changes membership only at zero and preserves infinitude. The monograph's second gcd clause is a separate question. Van Doorn's arXiv version 2411.03073v2 records the first clause in its equivalent denominator form as unsolved on 23 July 2025. Shiu's arXiv version 1607.02863v2 conjectures counting bounds whose lower bound would imply infinitude.",
+  "source_digest": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34",
+  "target_id": "proposition"
+}

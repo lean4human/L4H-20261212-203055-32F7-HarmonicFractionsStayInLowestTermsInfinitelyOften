@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "1 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L_n=\\operatorname{lcm}(1,\\ldots,n)$",
+      "id": "interval-lcm",
+      "lean_fragment": "let L : ℕ → ℕ := fun n => (Finset.Icc 1 n).lcm (fun k => k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $k$ with $1\\le k\\le n$ divides $L_n$, so $a_n=\\sum_{k=1}^{n}(L_n/k)$ is a positive integer.",
+      "id": "common-denominator-numerator",
+      "lean_fragment": "let a : ℕ → ℕ := fun n => (Finset.Icc 1 n).sum (fun k => L n / k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $d_n$ denotes the denominator in lowest terms, then $d_n=L_n/\\gcd(a_n,L_n)$.",
+      "id": "lowest-terms",
+      "lean_fragment": "Nat.gcd (a n) (L n) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)=1$?",
+      "id": "positive-infinitude",
+      "lean_fragment": "Set.Infinite {n : ℕ | 1 ≤ n ∧ Nat.gcd (a n) (L n) = 1}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the first infinitude question in Lean by using coprimality of the numerator and the common denominator. The accompanying statement explains why this is equivalent to the reduced denominator retaining the full least common multiple.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Wouter van Doorn recorded it as open in the July 2025 revision of his preprint. Peter Shiu conjectured quantitative bounds for how frequently the full denominator is attained.",
+      "motivation": "A harmonic sum can be written over the least common multiple of its summand denominators. The question asks whether that entire denominator survives reduction for infinitely many numbers of terms.",
+      "statement": "For a positive integer $n$, let $L_n=\\operatorname{lcm}(1,\\ldots,n)$ and define $a_n$ by $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$. Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)=1$?",
+      "title": "Erdős and Graham’s question on infinitely many harmonic fractions in lowest terms"
+    },
+    "zh": {
+      "contribution": "本站用通分所得的分子与分母互素来形式化原书的第一个无穷性子问。题面说明了这个判据为何等价于既约分母等于各项分母的最小公倍数。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八〇年的专著中提出此问。沃特·范多恩在二〇二五年七月修订的预印本中记载此问仍开放。彼得·休提出了一个更强的猜想，给出了在指定范围内保留完整分母的下标个数的猜测上下界。",
+      "motivation": "调和和可以用各项分母的最小公倍数通分。这个问题问，是否有无穷多个项数，使通分得到的分母在约分后保持原值。",
+      "statement": "对正整数 $n$，令 $L_n=\\operatorname{lcm}(1,\\ldots,n)$，并由 $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$ 定义 $a_n$。是否有无穷多个正整数 $n$ 满足 $\\gcd(a_n,L_n)=1$？",
+      "title": "埃尔德什和格雷厄姆的调和数通分互素无穷性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203055-32F7-HarmonicFractionsStayInLowestTermsInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded by the membership condition. At one the numerator and denominator are both one. At six the reduced denominator is twenty and the initial lcm is sixty.",
+    "correspondence": {
+      "conclusion": "The set of positive indices at which the numerator and common denominator have gcd one is infinite.",
+      "correspondence": "At each positive index the reduced denominator is the common denominator divided by that gcd. Equality with the full lcm and coprimality therefore give the same set of positive indices.",
+      "definitions": "The closed interval from one through n gives both the lcm of the summand denominators and the exact quotients used to compute the numerator.",
+      "hypotheses": "The index n is a positive integer. Every summand denominator divides the prescribed lcm by construction.",
+      "reviewer": "site-review-mST9qtPjo5Gd9-552JVYA00qzkCKU_oQHIaQLVL0a0Y",
+      "scope": "The reviewed statement is E291 part one. The original sentence also contains a separate question about a gcd greater than one. Shiu's counting bounds address a stronger claim.",
+      "source_statement": "In Section 4, Unit Fractions, printed page 34 (PDF page 30), Erdős and Graham ask whether their numerator and the common denominator have gcd one infinitely often. This is the first infinitude clause of the sentence beginning “If we set”."
+    },
+    "dependencies": "The target imports Mathlib and defines its lcm and numerator within the proposition. The declaration comparison uses the fixed Formal Conjectures file at commit 9bc65daced6ad17f08f3fada894af359ce75c38b. The decoded English and Chinese statements and assumptions match the frozen manuscript and all twenty-four inline formula occurrences rendered in KaTeX 0.19.1.",
+    "domains": "The index, the lcm and the scaled numerator are natural numbers in Lean. The harmonic sum and its reduced fraction have their usual rational interpretation.",
+    "nonvacuity": "The member at index one and the excluded positive index six illustrate that the predicate is attainable and imposes a genuine condition.",
+    "preparer": "site-publication-0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
+    "reviewer": "site-review-mST9qtPjo5Gd9-552JVYA00qzkCKU_oQHIaQLVL0a0Y",
+    "source_sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34",
+    "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the first infinitude clause in the sentence beginning “If we set”. It asks about coprimality.",
+    "path": "README.md",
+    "prior_credit": "Wouter van Doorn explicitly records this question as open in Section 1.1 of his 2025 preprint. Peter Shiu conjectures a stronger quantitative lower bound for the number of coprime indices in Section 1 of his preprint.",
+    "revision": "0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
+    "sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34"
+  },
+  "source_digest": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34",
+  "sources": {
+    "README.md": {
+      "sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet L : ℕ → ℕ := fun n => (Finset.Icc 1 n).lcm (fun k => k)\nlet a : ℕ → ℕ := fun n => (Finset.Icc 1 n).sum (fun k => L n / k)\nSet.Infinite {n : ℕ | 1 ≤ n ∧ Nat.gcd (a n) (L n) = 1}\n\n)\n",
+    "state": "preparing",
+    "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
+  },
+  "target_id": "proposition"
+}
