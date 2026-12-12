@@ -32,8 +32,8 @@
         "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the first infinitude clause in the sentence beginning “If we set”. It asks about coprimality.",
         "path": "README.md",
         "prior_credit": "Wouter van Doorn explicitly records this question as open in Section 1.1 of his 2025 preprint. Peter Shiu conjectures a stronger quantitative lower bound for the number of coprime indices in Section 1 of his preprint.",
-        "revision": "69848a24d20243ffb76870e2f5101eed8dbf1665",
-        "sha256": "998f7ea30a557ab49e86eb7a264beac563220d6ee1444d370eebc5a192e5f960"
+        "revision": "0fc6afeef71de3a5f59f1ab9dad17a1402b2b555",
+        "sha256": "893b74410779ae8b13a6c16c4e9325ce2ece1ce3ff82d3d83624a11222f17b34"
       },
       "state": "preparing",
       "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
