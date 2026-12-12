@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203055-32F7-HarmonicFractionsStayInLowestTermsInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $L_n=\\operatorname{lcm}(1,\\ldots,n)$ and define $a_n$ by $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$. Are there infinitely many positive integers $n$ for which $\\gcd(a_n,L_n)=1$?",
+          "title": "Erdős and Graham’s question on infinitely many harmonic fractions in lowest terms",
+          "value": "The target asks whether the reduced denominator of a harmonic number reaches the least common multiple of the summand denominators infinitely often."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $L_n=\\operatorname{lcm}(1,\\ldots,n)$，并由 $\\sum_{k=1}^{n}\\frac{1}{k}=\\frac{a_n}{L_n}$ 定义 $a_n$。是否有无穷多个正整数 $n$ 满足 $\\gcd(a_n,L_n)=1$？",
+          "title": "埃尔德什和格雷厄姆的调和数通分互素无穷性问题",
+          "value": "该命题询问调和数的既约分母是否无穷多次达到各项分母的最小公倍数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed page 34 (PDF page 30), the first infinitude clause in the sentence beginning “If we set”. It asks about coprimality.",
+        "path": "README.md",
+        "prior_credit": "Wouter van Doorn explicitly records this question as open in Section 1.1 of his 2025 preprint. Peter Shiu conjectures a stronger quantitative lower bound for the number of coprime indices in Section 1 of his preprint.",
+        "revision": "69848a24d20243ffb76870e2f5101eed8dbf1665",
+        "sha256": "998f7ea30a557ab49e86eb7a264beac563220d6ee1444d370eebc5a192e5f960"
+      },
+      "state": "preparing",
+      "target_digest": "392521d482378d04a37c2d95bfff2d3130d4be7003e3ba7eaf44ed61f733f8ee"
+    }
+  }
 }
